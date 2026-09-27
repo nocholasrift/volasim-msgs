@@ -28,7 +28,8 @@ message TrajectoryPoint {
   Vec3 angular_acc = 7;
 
   double yaw  = 8;
-  double time = 9;
+  double yaw_dot  = 9;
+  double time = 10;
 }
 
 message Trajectory {
