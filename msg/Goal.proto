@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package volasim_msgs;
+
+import "Header.proto";
+import "Odometry.proto";
+
+// Where a drone should go. The sim owns the current goal: it publishes it on its
+// state socket as drone/<id>/goal, and takes goal requests on its cmd socket on
+// the same topic.
+message Goal {
+  Header            header   = 1;  // the topic names the drone, not header.drone_id
+  Odometry.Position position = 2;  // world frame, metres
+  float             yaw      = 3;  // world frame, radians
+
+  // Assigned by the sim, starting at 1 for each drone. The current goal is
+  // re-sent periodically with the same seq, so act only when it changes. The
+  // sim ignores seq on a goal request.
+  uint64 seq = 4;
+}

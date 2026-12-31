@@ -12,6 +12,7 @@ set(PROTO_FILES
   msg/DepthCamera.proto
   msg/Transform.proto
   msg/Trajectory.proto
+  msg/Goal.proto
 )
 
 set(PROTO_OUT_DIR ${CMAKE_CURRENT_BINARY_DIR}/volasim_msgs)

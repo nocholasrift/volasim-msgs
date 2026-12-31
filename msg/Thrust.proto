@@ -2,9 +2,15 @@ syntax = "proto3";
 
 package volasim_msgs;
 
+// A controller's command to one drone, sent on the sim's cmd socket as
+// drone/<id>/cmd. The sim applies the newest command before its next physics
+// step, and cuts the motors if commands stop for longer than its timeout.
 message Thrust {
-  float f1 = 1;
-  float f2 = 2;
-  float f3 = 3;
-  float f4 = 4;
+  float f1 = 1;  // collective thrust, N
+  float f2 = 2;  // body torque about x, N·m
+  float f3 = 3;  // body torque about y, N·m
+  float f4 = 4;  // body torque about z, N·m
+
+  // Torques are in the drone's heading frame: the body frame with the vehicle's
+  // mesh yaw offset removed.
 }
