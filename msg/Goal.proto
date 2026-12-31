@@ -13,8 +13,9 @@ message Goal {
   Odometry.Position position = 2;  // world frame, metres
   float             yaw      = 3;  // world frame, radians
 
-  // Assigned by the sim, starting at 1 for each drone. The current goal is
-  // re-sent periodically with the same seq, so act only when it changes. The
-  // sim ignores seq on a goal request.
-  uint64 seq = 4;
+  // The sim re-sends the current goal periodically, so a node started mid-run
+  // still gets it. A re-send is the same goal: act only when position or yaw
+  // differs from the goal you already have.
+  reserved 4;
+  reserved "seq";
 }
