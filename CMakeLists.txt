@@ -7,6 +7,7 @@ set(PROTO_FILES
   msg/Header.proto
   msg/Thrust.proto
   msg/Imu.proto
+  msg/MotorState.proto
   msg/Odometry.proto
   msg/DroneState.proto
   msg/DepthCamera.proto

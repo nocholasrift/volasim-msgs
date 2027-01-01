@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package volasim_msgs;
+
+// One motor's telemetry, as a real drone's ESCs report it.
+message MotorState {
+  double commanded_speed = 1;  // rad/s, what the motor was told to spin at
+  double speed           = 2;  // rad/s, what it is spinning at
+  double thrust          = 3;  // N, from speed; an estimate on real hardware
+}

@@ -3,9 +3,14 @@ syntax = "proto3";
 package volasim_msgs;
 
 import "Imu.proto";
+import "MotorState.proto";
 import "Odometry.proto";
 
 message DroneState {
   Imu imu = 1;
   Odometry odom = 2;
+
+  // In the order the vehicle defines its motors. Empty when the source has no
+  // motor telemetry.
+  repeated MotorState motors = 3;
 }
